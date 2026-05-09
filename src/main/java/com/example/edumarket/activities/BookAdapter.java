@@ -15,14 +15,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.edumarket.R;
 import com.example.edumarket.models.Book;
-import com.example.edumarket.utils.BookRepository;
 
 import java.util.List;
+import java.util.Locale;
 
 public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder> {
 
     private List<Book> books;
-    private boolean isMyListings;
+    private final boolean isMyListings;
     private OnBookActionListener listener;
 
     public interface OnBookActionListener {
@@ -52,8 +52,9 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
     public void onBindViewHolder(@NonNull BookViewHolder holder, int position) {
         Book book = books.get(position);
         holder.tvTitle.setText(book.getTitle());
-        holder.tvSeller.setText("Sold by: " + book.getSeller());
-        holder.tvPrice.setText(String.format("R%.2f", book.getPrice()));
+        String sellerText = holder.itemView.getContext().getString(R.string.sold_by, book.getSeller());
+        holder.tvSeller.setText(sellerText);
+        holder.tvPrice.setText(String.format(Locale.getDefault(), "R%.2f", book.getPrice()));
 
         if (book.getImageUri() != null) {
             holder.ivBookIcon.setImageURI(Uri.parse(book.getImageUri()));
@@ -89,7 +90,7 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
         notifyDataSetChanged();
     }
 
-    static class BookViewHolder extends RecyclerView.ViewHolder {
+    public static class BookViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle, tvSeller, tvPrice;
         ImageView ivBookIcon;
         LinearLayout llActions;

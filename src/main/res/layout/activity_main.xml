@@ -19,7 +19,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="EduMarket"
+                android:text="@string/app_name"
                 android:textColor="@color/primary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -31,6 +31,7 @@
                 android:layout_gravity="end"
                 android:layout_marginEnd="16dp"
                 android:src="@android:drawable/ic_menu_manage"
+                android:contentDescription="@string/settings_description"
                 app:tint="@color/primary" />
         </androidx.appcompat.widget.Toolbar>
     </com.google.android.material.appbar.AppBarLayout>
@@ -68,6 +69,7 @@
                         android:layout_marginEnd="16dp"
                         android:alpha="0.3"
                         android:src="@drawable/ic_home"
+                        android:contentDescription="@null"
                         app:tint="@color/white" />
 
                     <LinearLayout
@@ -80,14 +82,14 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Find Your Next"
+                            android:text="@string/hero_title_part1"
                             android:textColor="@color/white"
                             android:textSize="18sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Textbook"
+                            android:text="@string/hero_title_part2"
                             android:textColor="@color/white"
                             android:textSize="28sp"
                             android:textStyle="bold" />
@@ -99,7 +101,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="Browse Textbooks"
+                android:text="@string/browse_textbooks"
                 android:textColor="@color/textDark"
                 android:textSize="18sp"
                 android:textStyle="bold" />

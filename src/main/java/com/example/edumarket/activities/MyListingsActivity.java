@@ -58,14 +58,14 @@ public class MyListingsActivity extends AppCompatActivity implements BookAdapter
     @Override
     public void onDelete(Book book) {
         new AlertDialog.Builder(this)
-                .setTitle("Delete Book")
-                .setMessage("Are you sure you want to delete this listing?")
-                .setPositiveButton("Delete", (dialog, which) -> {
+                .setTitle(R.string.delete_book_title)
+                .setMessage(R.string.delete_confirmation)
+                .setPositiveButton(R.string.delete_action, (dialog, which) -> {
                     BookRepository.getInstance().deleteBook(book.getId());
                     adapter.updateData(BookRepository.getInstance().getBooks());
-                    Toast.makeText(this, "Book deleted", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.book_deleted, Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.cancel_action, null)
                 .show();
     }
 

@@ -32,7 +32,7 @@ public class BookDetailActivity extends AppCompatActivity {
         book = BookRepository.getInstance().getBookById(bookId);
 
         if (book == null) {
-            Toast.makeText(this, "Book not found", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.book_not_found, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -68,10 +68,10 @@ public class BookDetailActivity extends AppCompatActivity {
 
     private void displayBookDetails() {
         tvTitle.setText(book.getTitle());
-        tvPrice.setText(String.format("R%.2f", book.getPrice()));
-        tvSeller.setText("Sold by: " + book.getSeller());
-        tvBank.setText("Bank: " + book.getBank());
-        tvCopies.setText("Available: " + book.getCopies() + " copies");
+        tvPrice.setText(String.format(java.util.Locale.getDefault(), "R%.2f", book.getPrice()));
+        tvSeller.setText(getString(R.string.sold_by, book.getSeller()));
+        tvBank.setText(getString(R.string.bank_label, book.getBank()));
+        tvCopies.setText(getString(R.string.available_copies, book.getCopies()));
 
         if (book.getImageUri() != null) {
             ivBookImage.setImageURI(Uri.parse(book.getImageUri()));
@@ -86,13 +86,13 @@ public class BookDetailActivity extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SENDTO);
         intent.setData(Uri.parse("mailto:"));
         intent.putExtra(Intent.EXTRA_EMAIL, new String[]{book.getSellerEmail()});
-        intent.putExtra(Intent.EXTRA_SUBJECT, "Interested in buying one of the available books");
-        intent.putExtra(Intent.EXTRA_TEXT, "Hello " + book.getSeller() + ",\n\nI am interested in your book: " + book.getTitle());
+        intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.email_subject));
+        intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.email_body, book.getSeller(), book.getTitle()));
 
         try {
             startActivity(Intent.createChooser(intent, "Send Email"));
         } catch (android.content.ActivityNotFoundException ex) {
-            Toast.makeText(this, "No email app found", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.no_email_app, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -106,7 +106,7 @@ public class BookDetailActivity extends AppCompatActivity {
         try {
             startActivity(intent);
         } catch (Exception e) {
-            Toast.makeText(this, "Cannot open this file", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.cannot_open_file, Toast.LENGTH_SHORT).show();
         }
     }
 }

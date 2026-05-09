@@ -40,8 +40,11 @@ public class AddBookActivity extends AppCompatActivity {
             result -> {
                 if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
                     Uri uri = result.getData().getData();
-                    imageUriString = uri.toString();
-                    imgBookIcon.setImageURI(uri);
+                    if (uri != null) {
+                        getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        imageUriString = uri.toString();
+                        imgBookIcon.setImageURI(uri);
+                    }
                 }
             }
     );
@@ -51,9 +54,12 @@ public class AddBookActivity extends AppCompatActivity {
             result -> {
                 if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
                     Uri uri = result.getData().getData();
-                    fileUriString = uri.toString();
-                    tvFileName.setText("Selected: " + uri.getLastPathSegment());
-                    tvFileName.setVisibility(View.VISIBLE);
+                    if (uri != null) {
+                        getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        fileUriString = uri.toString();
+                        tvFileName.setText(getString(R.string.file_selected_label, uri.getLastPathSegment()));
+                        tvFileName.setVisibility(View.VISIBLE);
+                    }
                 }
             }
     );
@@ -106,11 +112,13 @@ public class AddBookActivity extends AppCompatActivity {
     private void prepareEditMode() {
         Book book = BookRepository.getInstance().getBookById(bookIdToEdit);
         if (book != null) {
-            getSupportActionBar().setTitle("Edit Textbook");
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().setTitle(R.string.edit_textbook);
+            }
             etTitle.setText(book.getTitle());
             etSeller.setText(book.getSeller());
             etSellerEmail.setText(book.getSellerEmail());
-            etPrice.setText(String.valueOf(book.getPrice()));
+            etPrice.setText(String.format(java.util.Locale.getDefault(), "%.2f", book.getPrice()));
             etCopies.setText(String.valueOf(book.getCopies()));
             etBank.setText(book.getBank());
             
@@ -123,11 +131,11 @@ public class AddBookActivity extends AppCompatActivity {
             if (book.isDigital()) {
                 fileUriString = book.getFileUri();
                 if (fileUriString != null) {
-                    tvFileName.setText("File attached");
+                    tvFileName.setText(R.string.file_attached);
                     tvFileName.setVisibility(View.VISIBLE);
                 }
             }
-            btnSave.setText("Update Textbook");
+            btnSave.setText(R.string.update_textbook);
         }
     }
 
@@ -148,39 +156,52 @@ public class AddBookActivity extends AppCompatActivity {
     }
 
     private void saveBook() {
-        String title = etTitle.getText().toString().trim();
-        String seller = etSeller.getText().toString().trim();
-        String email = etSellerEmail.getText().toString().trim();
-        String priceStr = etPrice.getText().toString().trim();
-        String copiesStr = etCopies.getText().toString().trim();
-        String bank = etBank.getText().toString().trim();
+        String title = etTitle.getText() != null ? etTitle.getText().toString().trim() : "";
+        String seller = etSeller.getText() != null ? etSeller.getText().toString().trim() : "";
+        String email = etSellerEmail.getText() != null ? etSellerEmail.getText().toString().trim() : "";
+        String priceStr = etPrice.getText() != null ? etPrice.getText().toString().trim() : "";
+        String copiesStr = etCopies.getText() != null ? etCopies.getText().toString().trim() : "";
+        String bank = etBank.getText() != null ? etBank.getText().toString().trim() : "";
 
         if (title.isEmpty() || seller.isEmpty() || email.isEmpty() || priceStr.isEmpty()) {
-            Toast.makeText(this, "Please fill required fields", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.fill_required_fields, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        double price = Double.parseDouble(priceStr);
-        int copies = copiesStr.isEmpty() ? 1 : Integer.parseInt(copiesStr);
+        double price;
+        try {
+            price = Double.parseDouble(priceStr);
+        } catch (NumberFormatException e) {
+            price = 0.0;
+        }
+        
+        int copies;
+        try {
+            copies = copiesStr.isEmpty() ? 1 : Integer.parseInt(copiesStr);
+        } catch (NumberFormatException e) {
+            copies = 1;
+        }
 
         Book book;
         if (bookIdToEdit != null) {
             book = BookRepository.getInstance().getBookById(bookIdToEdit);
-            book.setTitle(title);
-            book.setSeller(seller);
-            book.setSellerEmail(email);
-            book.setPrice(price);
-            book.setCopies(copies);
-            book.setBank(bank);
-            book.setImageUri(imageUriString);
-            book.setDigital(switchDigital.isChecked());
-            book.setFileUri(fileUriString);
-            BookRepository.getInstance().updateBook(book);
-            Toast.makeText(this, "Book updated", Toast.LENGTH_SHORT).show();
+            if (book != null) {
+                book.setTitle(title);
+                book.setSeller(seller);
+                book.setSellerEmail(email);
+                book.setPrice(price);
+                book.setCopies(copies);
+                book.setBank(bank);
+                book.setImageUri(imageUriString);
+                book.setDigital(switchDigital.isChecked());
+                book.setFileUri(fileUriString);
+                BookRepository.getInstance().updateBook(book);
+                Toast.makeText(this, R.string.book_updated, Toast.LENGTH_SHORT).show();
+            }
         } else {
             book = new Book(title, seller, email, price, copies, bank, imageUriString, fileUriString, switchDigital.isChecked());
             BookRepository.getInstance().addBook(book);
-            Toast.makeText(this, "Book added", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.book_added, Toast.LENGTH_SHORT).show();
         }
         finish();
     }

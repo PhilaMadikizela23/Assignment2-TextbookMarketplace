@@ -14,7 +14,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/primary"
-            app:title="Add Textbook"
+            app:title="@string/add_textbook"
             app:titleTextColor="@color/white" />
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -43,7 +43,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
-                    android:src="@android:drawable/ic_menu_gallery" />
+                    android:src="@android:drawable/ic_menu_gallery"
+                    android:contentDescription="@string/book_image_description" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -51,7 +52,7 @@
                     android:layout_gravity="bottom"
                     android:background="#80000000"
                     android:padding="4dp"
-                    android:text="Tap to change"
+                    android:text="@string/tap_to_change"
                     android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="10sp" />
@@ -62,7 +63,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:hint="Book Title">
+                android:hint="@string/book_title_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etTitle"
@@ -75,7 +76,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:hint="Seller Name">
+                android:hint="@string/seller_name_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etSeller"
@@ -88,7 +89,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:hint="Seller Email">
+                android:hint="@string/seller_email_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etSellerEmail"
@@ -108,7 +109,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    android:hint="Price ($)">
+                    android:hint="@string/price_hint">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etPrice"
@@ -122,7 +123,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Copies">
+                    android:hint="@string/copies_hint">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etCopies"
@@ -138,7 +139,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="12dp"
-                android:hint="Bank Details">
+                android:hint="@string/bank_details_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etBank"
@@ -150,15 +151,15 @@
                 android:id="@+id/switchDigital"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Digital Copy (PDF/DOCX)" />
+                android:text="@string/digital_copy" />
 
             <Button
                 android:id="@+id/btnUploadFile"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Select Digital Print"
+                android:text="@string/select_digital_print"
                 android:visibility="gone" />
 
             <TextView
@@ -166,7 +167,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="8dp"
-                android:text="No file selected"
+                android:text="@string/no_file_selected"
                 android:textColor="@color/textLight"
                 android:visibility="gone" />
 
@@ -175,7 +176,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="24dp"
-                android:text="Save Textbook"
+                android:text="@string/save_textbook"
                 app:cornerRadius="8dp" />
 
         </LinearLayout>
