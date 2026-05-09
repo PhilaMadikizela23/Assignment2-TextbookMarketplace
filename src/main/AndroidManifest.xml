@@ -10,7 +10,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EduMarket">
 
-
         <!-- MAIN ACTIVITY -->
         <activity
             android:name=".MainActivity"
