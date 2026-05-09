@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.edumarket">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="EduMarket"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.EduMarket">
+
+        <!-- MAIN ACTIVITY -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ADD BOOK ACTIVITY -->
+        <activity
+            android:name=".activities.AddBookActivity"
+            android:exported="false" />
+
+        <!-- SEARCH ACTIVITY -->
+        <activity
+            android:name=".activities.SearchActivity"
+            android:exported="false" />
+
+        <!-- BOOK DETAIL ACTIVITY -->
+        <activity
+            android:name=".activities.BookDetailActivity"
+            android:exported="false" />
+
+        <!-- MY LISTINGS ACTIVITY -->
+        <activity
+            android:name=".activities.MyListingsActivity"
+            android:exported="false" />
+
+        <!-- SETTINGS ACTIVITY -->
+        <activity
+            android:name=".activities.SettingsActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

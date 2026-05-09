@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light Green Theme Palette -->
+    <color name="primary">#8BC34A</color> <!-- Light Green 500 -->
+    <color name="primaryDark">#689F38</color> <!-- Light Green 700 -->
+    <color name="primaryLight">#DCEDC8</color> <!-- Light Green 100 -->
+    <color name="accent">#CDDC39</color> <!-- Lime 500 -->
+
+    <color name="background">#F1F8E9</color> <!-- Light Green 50 -->
+    <color name="card">#FFFFFF</color>
+    <color name="divider">#BDBDBD</color>
+
+    <color name="textDark">#212121</color>
+    <color name="textLight">#757575</color>
+    <color name="white">#FFFFFF</color>
+</resources>
